@@ -7,9 +7,7 @@ Before changing code, read `CONTRIBUTING.md` (setup, checks, core conventions) a
 ## How to work
 
 - Before every commit, run the `verify` skill (`.claude/skills/verify/`): it boots the app on the mock Plaid, drives what changed and runs the matching checklist rows. End the commit message with a `Verified:` trailer saying what ran (`verify`, `checks` or `none`, with a reason for `none`).
-- Before pushing or opening a PR, lint, types, `npm test` and the DB check pass. The hook in `.claude/settings.json` runs them and blocks the push on failure.
 - After three rounds of trying to fix the same failing check, stop and ask a human, with what you tried.
-- Never skip a flaky test, add a sleep, or lean on a retry. Fix the cause, or delete the test and say why in the PR.
 - A mistake seen in two PRs becomes a rule: a lint rule or test if a machine can catch it, otherwise a `REVIEW.md` checklist row with a trigger, a check and the PR it came from. Prefer pruning a stale rule to adding a new one.
 
 ## Not visible in a diff
