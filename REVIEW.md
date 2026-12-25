@@ -32,17 +32,15 @@ Read the diff, run only the rows whose trigger matches (usually a few), and say 
 | A day computed from a `Date` (`toISOString()`, `getDate()`, SQL `date(...)`) | Days come from `todayISO()`/`daysAgoISO()` in `lib/months.ts` or SQLite `'localtime'`, which follow the saved time zone. A `toISOString()` day is UTC and is wrong for part of every day. | #137 |
 | Merchant names compared or grouped | Match with `merchantKey()` from `lib/categories.ts` in JS, not SQLite `lower()`, which is ASCII-only. | early convention |
 | A new column filled from `/transactions/sync` | The migration nulls every `items.sync_cursor` so the next sync replays history, as `drizzle/0010_authorized_date.sql` does. | #82 |
-| `db/schema.ts` changed | The matching `drizzle/` migration is committed (CI fails without it). | #94 |
 | A `/api/v1` route added or changed | An MCP tool in `lib/mcp.ts` and `ROUTES` in `app/api/v1/mcp/route.ts` if agents should use it, covered in `lib/mcp-check.ts`, `e2e/mcp.spec.ts` and `e2e/api.spec.ts`. | #86 |
 | Behavior an agent relies on changes (spend, categories, recurring, sync, settings) | `INSTRUCTIONS_TEMPLATE` and the tool descriptions in `lib/mcp.ts` still say what the code does. | #86 |
 | Provider or product names in UI, code or tool descriptions | Delta stays agent-agnostic: no agent or provider names. | #77 |
 | A page added | It is in `PAGES` in `e2e/pages.spec.ts`. | #86 |
-| A form, dialog or sheet added | A state in `STATES` in `e2e/pages.spec.ts`, or the layout rules in `e2e/layout.ts` never see it. | #139 |
+| A form, dialog or sheet added | A state in `STATES` in `e2e/pages.spec.ts`, or the layout rules in `e2e/layout.ts` (overflow, 16px fields on phones) never see it. | #139 |
 | An e2e test removes a connection | It runs on the `first-run` server; the other specs share one seeded database whose linked item must stay. | #143 |
 | A new `.glass` element | It floats (nav, sheet, chart tooltip, month switcher) and isn't inside another glass element; content sits on `.surface` cards. | early convention |
 | A destructive button (delete, remove, revoke) | It lives inside an Edit sheet or form, not as a red button per row. | #141 |
 | A `<Card>` that is a form | It passes `ask={false}`. | early convention |
-| An input, select or textarea | 16px or more on mobile (`text-base sm:text-sm`), or iOS zooms on focus. | early convention |
 | A new chart or SVG color | `var()` doesn't work in SVG attributes: add the attribute-selector rule at the end of `app/globals.css` for each attribute used (`fill`, `stroke`, `stop-color`). | early convention |
 | A native control type not used before (date, time, color, file) | Someone looks at it on a real iPhone; WebKit in CI doesn't render Safari's native controls. | #139 |
 | Tokens or materials in `app/globals.css` | `website/src/css/custom.css` (keyed on `[data-theme]`) changes to match. | #110 |
